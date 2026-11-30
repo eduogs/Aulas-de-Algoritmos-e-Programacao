@@ -4,12 +4,40 @@
 
 AVISO_VAZIO = "Você não digitou nada, tente novamente."
 
-nomes = []
-quantidades = []
-precos = []
-opcao = ""
 
-while opcao != "5":
+def ler_texto(mensagem):
+    # Lê um texto e repete a leitura enquanto o campo estiver vazio.
+    texto = input(mensagem)
+    while texto == "":
+        print(AVISO_VAZIO)
+        texto = input(mensagem)
+    return texto
+
+
+def ler_numero_positivo(mensagem, tipo):
+    # Lê um número e só sai do laço (break) quando o dado é válido.
+    # "tipo" é int (quantidade) ou float (preço): input() devolve sempre str,
+    # então a conversão é feita aqui, com tratamento de ValueError.
+    numero = 0
+    while True:
+        texto = input(mensagem)
+        if texto == "":
+            print(AVISO_VAZIO)
+            continue
+
+        try:
+            numero = tipo(texto)
+        except ValueError:
+            print("Valor inválido, digite um número.")
+            continue
+
+        if numero > 0:
+            break
+        print("O valor precisa ser maior que zero.")
+    return numero
+
+
+def exibir_menu():
     print("")
     print("===== LISTA DE COMPRAS =====")
     print("1 - Adicionar item")
@@ -18,128 +46,118 @@ while opcao != "5":
     print("4 - Remover item")
     print("5 - Sair")
 
-    opcao = input("Escolha uma opção: ")
-    while opcao == "":
-        print(AVISO_VAZIO)
-        opcao = input("Escolha uma opção: ")
 
-    # 1 - Adicionar item
-    if opcao == "1":
-        nome = input("Nome do item: ")
-        while nome == "":
-            print(AVISO_VAZIO)
-            nome = input("Nome do item: ")
-
-        quantidade = input("Quantidade: ")
-        while quantidade == "":
-            print(AVISO_VAZIO)
-            quantidade = input("Quantidade: ")
-
-        preco = input("Preço (R$): ")
-        while preco == "":
-            print(AVISO_VAZIO)
-            preco = input("Preço (R$): ")
-
-        nomes.append(nome)
-        quantidades.append(quantidade)
-        precos.append(preco)
-        print("Item adicionado!")
-
-    # 2 - Ver lista
-    elif opcao == "2":
-        print("")
-        if len(nomes) == 0:
-            print("A lista está vazia.")
+def buscar(nomes, busca):
+    # Busca linear com variável sentinela (bool).
+    # Devolve o índice do primeiro item com esse nome, ou -1 se não existir.
+    encontrado = False
+    i = 0
+    while i < len(nomes) and not encontrado:
+        if nomes[i] == busca:
+            encontrado = True
         else:
-            for i in range(len(nomes)):
-                print(f"- {nomes[i]} (qtd: {quantidades[i]}) - R$ {precos[i]}")
-
-    # 3 - Atualizar item
-    elif opcao == "3":
-        busca = input("Nome do item que quer atualizar: ")
-        while busca == "":
-            print(AVISO_VAZIO)
-            busca = input("Nome do item que quer atualizar: ")
-
-        encontrado = False
-        i = 0
-        while i < len(nomes) and not encontrado:
-            if nomes[i] == busca:
-                novo_nome = input("Novo nome: ")
-                while novo_nome == "":
-                    print(AVISO_VAZIO)
-                    novo_nome = input("Novo nome: ")
-
-                nova_quantidade = input("Nova quantidade: ")
-                while nova_quantidade == "":
-                    print(AVISO_VAZIO)
-                    nova_quantidade = input("Nova quantidade: ")
-
-                novo_preco = input("Novo preço (R$): ")
-                while novo_preco == "":
-                    print(AVISO_VAZIO)
-                    novo_preco = input("Novo preço (R$): ")
-
-                nomes[i] = novo_nome
-                quantidades[i] = nova_quantidade
-                precos[i] = novo_preco
-                encontrado = True
             i += 1
 
-        if encontrado:
-            print("Item atualizado!")
-        else:
-            print("Item não encontrado.")
+    if encontrado:
+        return i
+    return -1
 
-    # 4 - Remover item
-    elif opcao == "4":
-        busca = input("Nome do item que quer remover: ")
-        while busca == "":
-            print(AVISO_VAZIO)
-            busca = input("Nome do item que quer remover: ")
 
-        encontrado = False
-        i = 0
-        while i < len(nomes) and not encontrado:
-            if nomes[i] == busca:
-                quantidades.pop(i)
-                precos.pop(i)
-                nomes.remove(busca)
-                encontrado = True
-            i += 1
-
-        if encontrado:
-            print("Item removido!")
-        else:
-            print("Item não encontrado.")
-
-    # Qualquer opção diferente de 1, 2, 3, 4 e 5 é inválida
-    elif opcao != "5":
-        print("Opção inválida, tente de novo.")
-
-# Depois de sair: perguntar se a pessoa comprou tudo
-resposta = ""
-while resposta != "1" and resposta != "2":
-    print("")
-    print("Você comprou tudo?")
-    print("1 - Sim")
-    print("2 - Não")
-    resposta = input("Escolha uma opção: ")
-
-    if resposta == "":
-        print(AVISO_VAZIO)
-    elif resposta != "1" and resposta != "2":
-        print("Opção inválida, tente de novo.")
-
-if resposta == "1":
-    print("")
-    print("Ok, muito obrigado, até mais!")
-else:
-    print("")
-    print("Vamos terminar de comprar!")
-    print("")
+def listar(nomes, quantidades, precos):
     if len(nomes) == 0:
         print("A lista está vazia.")
     else:
         for i in range(len(nomes)):
-            print(f"- {nomes[i]} (qtd: {quantidades[i]}) - R$ {precos[i]}")
+            print(f"- {nomes[i]} (qtd: {quantidades[i]}) - R$ {precos[i]:.2f}")
+
+
+def adicionar(nomes, quantidades, precos):
+    nome = ler_texto("Nome do item: ")
+    quantidade = ler_numero_positivo("Quantidade: ", int)
+    preco = ler_numero_positivo("Preço (R$): ", float)
+
+    nomes.append(nome)
+    quantidades.append(quantidade)
+    precos.append(preco)
+    print("Item adicionado!")
+
+
+def atualizar(nomes, quantidades, precos):
+    busca = ler_texto("Nome do item que quer atualizar: ")
+    i = buscar(nomes, busca)
+
+    if i == -1:
+        print("Item não encontrado.")
+    else:
+        nomes[i] = ler_texto("Novo nome: ")
+        quantidades[i] = ler_numero_positivo("Nova quantidade: ", int)
+        precos[i] = ler_numero_positivo("Novo preço (R$): ", float)
+        print("Item atualizado!")
+
+
+def remover(nomes, quantidades, precos):
+    busca = ler_texto("Nome do item que quer remover: ")
+    i = buscar(nomes, busca)
+
+    if i == -1:
+        print("Item não encontrado.")
+    else:
+        # As três listas são paralelas (ligadas só pelo índice), então as três
+        # precisam perder o mesmo item. remove(busca) apaga o primeiro valor
+        # igual, que é justamente o elemento do índice i.
+        quantidades.pop(i)
+        precos.pop(i)
+        nomes.remove(busca)
+        print("Item removido!")
+
+
+def encerrar(nomes, quantidades, precos):
+    # Depois de sair: perguntar se a pessoa comprou tudo.
+    resposta = ""
+    while resposta != "1" and resposta != "2":
+        print("")
+        print("Você comprou tudo?")
+        print("1 - Sim")
+        print("2 - Não")
+        resposta = input("Escolha uma opção: ")
+
+        if resposta == "":
+            print(AVISO_VAZIO)
+        elif resposta != "1" and resposta != "2":
+            print("Opção inválida, tente de novo.")
+
+    print("")
+    if resposta == "1":
+        print("Ok, muito obrigado, até mais!")
+    else:
+        print("Vamos terminar de comprar!")
+        print("")
+        listar(nomes, quantidades, precos)
+
+
+def principal():
+    nomes = []
+    quantidades = []
+    precos = []
+    opcao = ""
+
+    while opcao != "5":
+        exibir_menu()
+        opcao = ler_texto("Escolha uma opção: ")
+
+        if opcao == "1":
+            adicionar(nomes, quantidades, precos)
+        elif opcao == "2":
+            print("")
+            listar(nomes, quantidades, precos)
+        elif opcao == "3":
+            atualizar(nomes, quantidades, precos)
+        elif opcao == "4":
+            remover(nomes, quantidades, precos)
+        elif opcao != "5":
+            print("Opção inválida, tente de novo.")
+
+    encerrar(nomes, quantidades, precos)
+
+
+principal()
