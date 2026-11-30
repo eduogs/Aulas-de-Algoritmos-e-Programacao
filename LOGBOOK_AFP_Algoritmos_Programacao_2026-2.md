@@ -391,17 +391,17 @@ A questão elaborada pelo professor foi "Você falou que no teu código tem um l
 *AV Qualis — Grupo 2 | Sábado 21/11, 23h59*
 
 **3a. O que descobri que mudou minha compreensão do problema (mínimo 2 achados, com objeto de conhecimento associado):**
-1. _…_ — *Objeto de conhecimento:* _…_
-2. _…_ — *Objeto de conhecimento:* _…_
-3. _…_ *(opcional)*
-
+1. Percebi que a busca linear precisa guardar o item encontrado antes do `break`. No `aula0411.py`, o `break` está antes de qualquer atribuição a `encontrado`; por isso a variável permanece `None` e a busca nunca devolve o registro. No `crud.py`, a mesma ideia funciona porque a flag `encontrado = True` é marcada dentro do `if` e a condição `not encontrado` encerra o laço `while` (hoje essa busca está em `buscar()`). — *Objeto de conhecimento:* busca linear com variável sentinela, `break` e laço `while`.
+2. Percebi que o `crud.py` mantém três listas paralelas (`nomes`, `quantidades`, `precos`) sincronizadas apenas pelo índice. Por isso a remoção exige três operações (`quantidades.pop(i)`, `precos.pop(i)` e `nomes.remove(busca)`), misturando acesso por posição e por valor. — *Objeto de conhecimento:* listas (`list`), índice, `pop()` e `remove()`.
+   
 **3b. Desvio em relação ao Campo 02 (ao menos 1 — causa técnica):**
-- **Desvio:** _…_
-- **Causa técnica:** _…_
+- **Desvio:** No dimensionamento (Campo 02c), planejei 5 casos de teste: entrada válida, entrada em branco, texto onde se espera número, item inexistente e valor negativo. O `crud.py` da época atendia apenas 3: a entrada válida, a entrada em branco (aviso `AVISO_VAZIO` e nova leitura) e o item inexistente (mensagem "Item não encontrado."). Testei "abc" como quantidade e "-5" como preço: ambos foram aceitos e a listagem exibiu `- leite (qtd: abc) - R$ -5`.
+- **Causa técnica:** O `input()` sempre devolve `str`, e eu gravo `quantidade` e `preco` nas listas sem converter com `int()` ou `float()`. A validação `while campo == ""` verifica apenas se a string é vazia (presença do dado); ela não verifica o tipo nem o domínio do valor (número maior que zero). Faltou tratamento de `ValueError` na conversão e uma comparação de limite (`> 0`).
+
 
 **3c. Decisão de ajuste (ao menos 1) com justificativa e fonte:**
-- **Decisão:** _…_
-- **Fonte:** _…_
+- **Decisão:** Validar e converter `quantidade` e `preco` no momento da leitura: um laço `while True` que lê o `input()`, converte com `int()` (quantidade) ou `float()` (preço) dentro de `try/except ValueError`, rejeita valores `<= 0` e só executa `break` quando o dado é válido. Descartei o método `str.isdigit()` porque ele recusa decimais (`"3.50"`) e negativos (`"-5"`), o que não distingue "texto inválido" de "número decimal válido". Com a conversão feita na entrada, `quantidades` passa a guardar `int` e `precos` guarda `float`, e a listagem formata o preço com `f"{preco:.2f}"`. **Implementado em 30/11** na função `ler_numero_positivo()` do `crud.py`.
+- **Fonte:** Documentação oficial do Python — int() 
 
 **Objeto de conhecimento mobilizado nesta decisão:** _…_
 
@@ -618,12 +618,12 @@ A questão elaborada pelo professor foi "Você falou que no teu código tem um l
 
 #### Registro do Ciclo 10 — 28/10
 1. **Desafio do ciclo (em 1 frase):** Dividir o CRUD em funções com uma responsabilidade cada (por exemplo, ler campo, buscar, listar, menu)
-2. **O que implementei (commits / arquivos / links):** `crud.py`
-3. **Objeto(s) de conhecimento mobilizado(s):** Coesão, legibilidade e manutenibilidade de código
-4. **Desvio ou erro encontrado + causa técnica:** Diagnóstico do `crud.py` atual: as variáveis `busca`, `encontrado` e `i` são reutilizadas nas opções 3 e 4 no mesmo escopo global. Hoje não há erro, porque cada opção reinicializa `encontrado = False` e `i = 0`, mas o estado compartilhado é um risco: esquecer uma reinicialização faria a busca seguinte começar com o valor da anterior. Causa: ausência de funções, que isolariam o escopo de cada operação.
-5. **Decisão de ajuste + fonte:** Dividi um programa grande em blocos menores, independentes e reutilizáveis, onde cada bloco executa uma única tarefa bem definida. (https://docs.python.org/3/tutorial/datastructures.html#more-on-lists).
+2. **O que implementei (commits / arquivos / links):** `crud.py`, refatorado em funções em 30/11.
+3. **Objeto(s) de conhecimento mobilizado(s):** Funções (`def`, parâmetros e `return`), escopo de variáveis, coesão, legibilidade e manutenibilidade de código
+4. **Desvio ou erro encontrado + causa técnica:** Diagnóstico do `crud.py` (versão anterior à refatoração de 30/11): as variáveis `busca`, `encontrado` e `i` eram reutilizadas nas opções 3 e 4 no mesmo escopo global. Não havia erro, porque cada opção reinicializava `encontrado = False` e `i = 0`, mas o estado compartilhado era um risco: esquecer uma reinicialização faria a busca seguinte começar com o valor da anterior. Causa: ausência de funções, que isolariam o escopo de cada operação. **Resolvido em 30/11:** as variáveis de busca ficaram locais a `buscar()` e as listas passam a ser recebidas por parâmetro a partir de `principal()`.
+5. **Decisão de ajuste + fonte:** Dividi o programa em funções menores e reutilizáveis, cada uma com uma única tarefa bem definida: `ler_texto`, `ler_numero_positivo`, `exibir_menu`, `buscar`, `listar`, `adicionar`, `atualizar`, `remover`, `encerrar` e `principal`. Fonte: https://docs.python.org/3/tutorial/controlflow.html#defining-functions
 6. **Feedback recebido e o que mudei:** Recebi o apontamento de que manter variáveis de controle (busca, encontrado, i) no escopo global aumenta o acoplamento temporal e o risco de efeitos colaterais entre fluxos.
-7. **Próximo passo:** Concluir a extração das funções restantes (`ler_campo`, `buscar_registro`, `listar_registros` e `exibir_menu`), garantindo que todas recebam dependências por parâmetro e retornem valores em vez de depender de variáveis globais.
+7. **Próximo passo:** Trocar as três listas paralelas (`nomes`, `quantidades`, `precos`) por uma lista de dicionários com identificador único, para eliminar o desalinhamento por índice e o limite dos nomes repetidos (Campo 6c).
 
 ## 🔵 CICLO 11 — 04/11 — Recursividade
 
