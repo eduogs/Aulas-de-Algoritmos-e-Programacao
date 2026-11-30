@@ -565,7 +565,7 @@ A questão elaborada pelo professor foi "Você falou que no teu código tem um l
 | | |
 |---|---|
 | **Autor do CRUD revisado** | Samuel DEnzel de Castro Serra |
-| **Repositório revisado** | [_link_](https://github.com/denzelsxz/denzel) |
+| **Repositório revisado** | [https://github.com/denzelsxz/denzel] |
 | **Revisor** | Eduardo Oliveira Gomes |
 | **Unidade curricular / Semestre** | Algoritmos e Programação · 2026.2 |
 | **Ciclo / data** | _Ciclo 09 · 24/11_ |
@@ -695,46 +695,44 @@ A questão elaborada pelo professor foi "Você falou que no teu código tem um l
 
 | | |
 |---|---|
-| **Autor do CRUD revisado** | _nome_ |
-| **Repositório revisado** | _link_ |
-| **Revisor** | _seu nome_ |
+| **Autor do CRUD revisado** | Samuel Denzel |
+| **Repositório revisado** | [_link_ ](https://github.com/denzelsxz/denzel)|
+| **Revisor** | Eduardo Oliveira |
 | **Ciclo / data** | _Ciclo 12 · 11/11_ |
 
 **5a. AVANÇO DO PROCESSO DE REVISÃO:**
 
 | ETAPA DO PROCESSO | RESPONSÁVEL | PRAZO | STATUS | DESVIO / JUSTIFICATIVA |
 |---|---|---|---|---|
-| 1. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 2. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 3. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 4. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
+| 1. Revisar as funcionalidades do projeto | Eduardo / Samuel | _30/11_ | x Concluída ☐ Em andamento ☐ Com desvio | As funcionalidades estavam todas em perfeito funcionamento, portanto não houve nenhuma alteração de código |
+| 2. Revisar as possibilidades do projeto | Eduardo / Samuel  | _30/11_ | x Concluída ☐ Em andamento ☐ Com desvio | As funcionalidades estavam todas em perfeito funcionamento, mesmo quando você deseja sair do programa digitanto entrar, dai aparece que que só pode digitar números, que no caso seria a opção de sair |
+| 3. Validar persistência de dados/CRUD completo | Eduardo / Samuel | _30/11_ | x Concluída ☐ Em andamento ☐ Com desvio | Registrar se houve ajuste, falha ou conformidade observada no teste real |
+| 4. Revisar organização do código e documentação no repositório | Eduardo / Samuel | _30/11_ | x Concluída ☐ Em andamento ☐ Com desvio | Registrar observação real do repositório ou manter em aberto se não revisado |
 | 5. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
 
 **5b. ANÁLISE DE INSUMOS E CRITÉRIOS DE QUALIDADE:**
 
 | RECURSO | QTDE PLANEJADA | QTDE UTILIZADA | VARIAÇÃO | JUSTIFICATIVA TÉCNICA |
 |---|---|---|---|---|
-| _…_ | _…_ | _…_ | _…_ | _…_ |
-| _…_ | _…_ | _…_ | _…_ | _…_ |
+| Casos de teste ou cenários de entrada | 1 hora | 40 min | _…_ |Incluir teste de entrada não numérica no menu, validando a mensagem de erro sem alterar o código |
+| Tempo de revisão / sessões de teste | 30 min | 30 min | _…_ | Entradas válidas, inválidas e vazias permitem avaliar diferentes comportamentos |
 | _…_ | _…_ | _…_ | _…_ | _…_ |
 
 **5c. CONTROLE DE QUALIDADE:**
-- **Critério ou norma técnica:** _…_
-- **A solução atende?** ☐ Sim ☐ Parcialmente ☐ Não
+- **Critério ou norma técnica:** Validação de tipo numérico em menus via CLI e integridade das operações CRUD
+- **A solução atende?** ☐ Sim x Parcialmente ☐ Não
 
 **5d. GESTÃO DE RISCOS:**
-- **Risco:** _…_
-- **Estratégia de mitigação:** _…_
+- **Risco:** Usuário digitar texto/entrada inesperada em menus numéricos ou confundir o comando para encerrar a execução, gerando fricção de uso ou exceção não tratada.
+- **Estratégia de mitigação:** Manter validação de entrada numérica com mensagem orientativa clara e, se fizer sentido no escopo do projeto, explicitar no menu a opção exata de saída ou tratar comandos de saída de forma previsível.
 
 **5e. RASTREABILIDADE DAS DECISÕES TÉCNICAS — COM VÍNCULO AO CONTEÚDO:**
 
 | DATA | DECISÃO TÉCNICA | RESP. | OBJETO DE CONHECIMENTO MOBILIZADO | FUNDAMENTAÇÃO / REFERÊNCIA |
 |---|---|---|---|---|
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
+| _11/11/26_ | Manter o código sem alterações após a verificação das funcionalidades e do comportamento de validação numérica na tentativa de saída. | Samuel | Tratamento de Entradas e Exceções | Execução prática do CRUD no repositório denzel e critério de não alterar código funcional sem necessidade. |
+| _11/11/26_ | Decisão técnica real tomada no ciclo | Samuel | Conteúdo da disciplina e engenharia de software aplicado | Commit, issue, requisito ou critério da disciplina que embasou a decisão |
+| _11/11/26_ | Aprovar o escopo funcional das operações básicas do projeto sem abertura de novas tarefas corretivas no ciclo. | Revisor | Gestão de Configuração e Revisão por Pares (Peer Review) | Conformidade observada na revisão das funcionalidades (etapa 1), mantendo a versão atual do repositório Samuel como linha de base. |
 
 ### 🧩 CAMPO 07 — Evolução conceitual
 *AV Qualis — Grupo 3 | Individual | Quinta 26/11, 23h59*
@@ -828,14 +826,14 @@ A questão elaborada pelo professor foi "Você falou que no teu código tem um l
 
 **OBSERVAÇÕES:** _…_
 
-**Professor(a):** _________________  **Data:** ___________
+**Professor(a):** Rondineli Seba **Data:** __30/11/2026__
 </details>
 
 ### Registro do Encerramento — 18/11
-1. **O que apresentei/defendi (em 1 frase):** _…_
-2. **Objeto(s) de conhecimento que a banca mais explorou:** _…_
-3. **Pergunta que mais me desafiou e como respondi:** _…_
-4. **O que levo deste semestre para o próximo módulo:** _…_
+1. **O que apresentei/defendi (em 1 frase):** Apresentei como lista de compras simples deve ter e como deve funcionar em suas funções
+2. **Objeto(s) de conhecimento que a banca mais explorou:** Laço de repetição `while`
+3. **Pergunta que mais me desafiou e como respondi:** Como o laço de repetição `while`funciona. Respondi que nesse tipo de laço não precisa ter uma contagem de números maior ou igual a 1, ele só quer saber se a condição é verdadeira ou não, se caso ela for a condição fica se repetindo infinitamente, que chamamos de loop infinito.
+4. **O que levo deste semestre para o próximo módulo:** Que tudo que eu for desenvolver deve ser documentado, testado e revisado para que futuramente o código não venha dar pane por falta de planejamento e documentação.
 
 ---
 
