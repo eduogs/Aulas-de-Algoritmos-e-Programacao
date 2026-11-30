@@ -574,11 +574,11 @@ A questão elaborada pelo professor foi "Você falou que no teu código tem um l
 
 | ETAPA DO PROCESSO | RESPONSÁVEL | PRAZO | STATUS | DESVIO / JUSTIFICATIVA |
 |---|---|---|---|---|
-| 1. Clonar/abrir o repositório do colega e executar o CRUD  | Eduardo / Samuel | _24/11 | x Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 2. Rodar os 7 casos de teste planejados (5b) | Eduardo / Samuel | _24/11_ | x Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 3. Ler o código e conferir laços, condicionais e estruturas de dados | Eduardo / Samuel  | _24/11_ | x Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 4. Registrar os achados (o que está bom, o que quebrou e como reproduzir) | Eduardo / Samuel | _D2411_ | x Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 5. Devolver o feedback ao autor | Eduardo / Samuel | _24/11_ | x Concluída ☐ Em andamento ☐ Com desvio | _…_ |
+| 1. Clonar/abrir o repositório do colega e executar o CRUD  | Eduardo / Samuel | _24/11 | x Concluída ☐ Em andamento ☐ Com desvio | Repositório acessado e CRUD executado dentro do prazo; funcionalidades em operação sem necessidade de alteração de código. |
+| 2. Rodar os 7 casos de teste planejados (5b) | Eduardo / Samuel | _24/11_ | x Concluída ☐ Em andamento ☐ Com desvio | Casos executados no prazo; fluxo principal operou normalmente, incluindo o teste de digitar entrada não numérica para sair (exibindo aviso de que só números são aceitos). |
+| 3. Ler o código e conferir laços, condicionais e estruturas de dados | Eduardo / Samuel  | _24/11_ | x Concluída ☐ Em andamento ☐ Com desvio | Leitura concluída no prazo; laços, condicionais e estruturas de dados coerentes com o fluxo observado em execução, sem ajuste necessário. |
+| 4. Registrar os achados (o que está bom, o que quebrou e como reproduzir) | Eduardo / Samuel | _D2411_ | x Concluída ☐ Em andamento ☐ Com desvio | Achados registrados no prazo: operações do CRUD funcionando, sem quebra crítica; reproduzido o comportamento de aviso numérico ao tentar sair por texto. |
+| 5. Devolver o feedback ao autor | Eduardo / Samuel | _24/11_ | x Concluída ☐ Em andamento ☐ Com desvio | Feedback repassado a Samuel dentro do prazo, alinhando o funcionamento atual do projeto. |
 
 **5b. ANÁLISE DE INSUMOS E CRITÉRIOS DE QUALIDADE:**
 
@@ -600,7 +600,7 @@ A questão elaborada pelo professor foi "Você falou que no teu código tem um l
 
 | DATA | DECISÃO TÉCNICA | RESP. | OBJETO DE CONHECIMENTO MOBILIZADO | FUNDAMENTAÇÃO / REFERÊNCIA |
 |---|---|---|---|---|
-| _24/11/2026_ | Eduardo | O uso de `def` e `return` | Python.org |
+| _24/11/2026_ | Eduardo | O uso de `def` e `return` | Funções, modularização, escopo e retorno de valores | Python.org
 
 
 > **IMPORTANTE:** Decisão registrada sem objeto de conhecimento associado e sem referência é considerada **não rastreável** e não conta para a avaliação formativa. O vínculo entre processo e conteúdo é obrigatório em todas as decisões relevantes.
@@ -619,7 +619,7 @@ A questão elaborada pelo professor foi "Você falou que no teu código tem um l
 #### Registro do Ciclo 10 — 28/10
 1. **Desafio do ciclo (em 1 frase):** Dividir o CRUD em funções com uma responsabilidade cada (por exemplo, ler campo, buscar, listar, menu)
 2. **O que implementei (commits / arquivos / links):** `crud.py`
-3. **Objeto(s) de conhecimento mobilizado(s):** _…_
+3. **Objeto(s) de conhecimento mobilizado(s):** Coesão, legibilidade e manutenibilidade de código
 4. **Desvio ou erro encontrado + causa técnica:** Diagnóstico do `crud.py` atual: as variáveis `busca`, `encontrado` e `i` são reutilizadas nas opções 3 e 4 no mesmo escopo global. Hoje não há erro, porque cada opção reinicializa `encontrado = False` e `i = 0`, mas o estado compartilhado é um risco: esquecer uma reinicialização faria a busca seguinte começar com o valor da anterior. Causa: ausência de funções, que isolariam o escopo de cada operação.
 5. **Decisão de ajuste + fonte:** Dividi um programa grande em blocos menores, independentes e reutilizáveis, onde cada bloco executa uma única tarefa bem definida. (https://docs.python.org/3/tutorial/datastructures.html#more-on-lists).
 6. **Feedback recebido e o que mudei:** Recebi o apontamento de que manter variáveis de controle (busca, encontrado, i) no escopo global aumenta o acoplamento temporal e o risco de efeitos colaterais entre fluxos.
@@ -652,7 +652,8 @@ A questão elaborada pelo professor foi "Você falou que no teu código tem um l
 
 **6a. Decisão técnica que defendo com plena autonomia — o que aprendi que é exclusivamente meu e não consigo transferir para nenhum colega:**
 
-> Defendo a decisão de buscar, atualizar e remover itens com um laço `while` controlado por um índice manual `i` e por uma variável sentinela booleana (`while i < len(nomes) and not encontrado`), em vez de um `for` com `remove()` dentro do laço. A razão técnica é que remover elementos de uma lista enquanto ela é percorrida por `for` encolhe a lista e desloca os índices, e o laço pula o elemento seguinte. Com o `while`, eu controlo o `i`, paro na primeira ocorrência e a condição `i < len(nomes)` impede que o corpo acesse `nomes[i]` fora do intervalo (`IndexError`). Na exclusão, uso `pop(i)` nas listas `quantidades` e `precos` e `remove(busca)` em `nomes`; as três operações atingem o mesmo item porque `remove()` apaga a primeira ocorrência do valor e o laço parou justamente no primeiro índice em que `nomes[i] == busca`. Sei que essa decisão tem um limite: com nomes repetidos, só a primeira ocorrência é afetada (testei com dois "leite"), e que a solução seria um identificador único.
+> Aprendi que a decisão de buscar, atualizar e remover itens com um laço `while` controlado por um índice manual `i` e por uma variável sentinela booleana (`while i < len(nomes) and not encontrado`), em vez de um `for` com `remove()` dentro do laço. A razão técnica é que remover elementos de uma lista enquanto ela é percorrida por `for` encolhe a lista e desloca os índices, e o laço pula o elemento seguinte. Com o `while`, eu controlo o `i`, paro na primeira ocorrência e a condição `i < len(nomes)` impede que o corpo acesse `nomes[i]` fora do intervalo (`IndexError`). Na exclusão, uso `pop(i)` nas listas `quantidades` e `precos` e `remove(busca)` em `nomes`; as três operações atingem o mesmo item porque `remove()` apaga a primeira ocorrência do valor e o laço parou justamente no primeiro índice em que `nomes[i] == busca`. Sei que essa decisão tem um limite: com nomes repetidos, só a primeira ocorrência é afetada (testei com dois "leite"), e que a solução seria um identificador único.
+
 **6b. Lacuna técnica e plano de ação para saná-la:**
 
 - **Lacuna:** Ainda não apliquei funções (`def`, parâmetros e `return`) nem recursividade em nenhum arquivo do repositório: o `crud.py` tem 148 linhas no escopo global, com 9 blocos repetidos de revalidação `while campo == ""` e a listagem escrita duas vezes. Também não converto as entradas com `int()`/`float()` (Campo 03b).
@@ -803,8 +804,8 @@ A questão elaborada pelo professor foi "Você falou que no teu código tem um l
 
 | | |
 |---|---|
-| **Nome** | _…_ |
-| **Curso / Time / Função** | _…_ |
+| **Nome** | Eduardo Oliveira Gomes |
+| **Curso / Time / Função** | Eng. de Software |
 
 <details>
 <summary>🔒 Uso do professor — rubrica completa</summary>
