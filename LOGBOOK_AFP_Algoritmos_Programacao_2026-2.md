@@ -574,10 +574,10 @@ A questão elaborada pelo professor foi "Você falou que no teu código tem um l
 
 | ETAPA DO PROCESSO | RESPONSÁVEL | PRAZO | STATUS | DESVIO / JUSTIFICATIVA |
 |---|---|---|---|---|
-| 1. Clonar/abrir o repositório do colega e executar o CRUD  | Eduardo / Samuel | _24/11 | x Concluída ☐ Em andamento ☐ Com desvio | Repositório acessado e CRUD executado dentro do prazo; funcionalidades em operação sem necessidade de alteração de código. |
-| 2. Rodar os 7 casos de teste planejados (5b) | Eduardo / Samuel | _24/11_ | x Concluída ☐ Em andamento ☐ Com desvio | Casos executados no prazo; fluxo principal operou normalmente, incluindo o teste de digitar entrada não numérica para sair (exibindo aviso de que só números são aceitos). |
-| 3. Ler o código e conferir laços, condicionais e estruturas de dados | Eduardo / Samuel  | _24/11_ | x Concluída ☐ Em andamento ☐ Com desvio | Leitura concluída no prazo; laços, condicionais e estruturas de dados coerentes com o fluxo observado em execução, sem ajuste necessário. |
-| 4. Registrar os achados (o que está bom, o que quebrou e como reproduzir) | Eduardo / Samuel | _D2411_ | x Concluída ☐ Em andamento ☐ Com desvio | Achados registrados no prazo: operações do CRUD funcionando, sem quebra crítica; reproduzido o comportamento de aviso numérico ao tentar sair por texto. |
+| 1. Clonar/abrir o repositório do colega e executar o CRUD  | Eduardo | _24/11 | x Concluída ☐ Em andamento ☐ Com desvio | Repositório acessado e CRUD executado dentro do prazo; funcionalidades em operação sem necessidade de alteração de código. |
+| 2. Rodar os 7 casos de teste planejados (5b) |  Samuel | _24/11_ | x Concluída ☐ Em andamento ☐ Com desvio | Casos executados no prazo; fluxo principal operou normalmente, incluindo o teste de digitar entrada não numérica para sair (exibindo aviso de que só números são aceitos). |
+| 3. Ler o código e conferir laços, condicionais e estruturas de dados |  Samuel  | _24/11_ | x Concluída ☐ Em andamento ☐ Com desvio | Leitura concluída no prazo; laços, condicionais e estruturas de dados coerentes com o fluxo observado em execução, sem ajuste necessário. |
+| 4. Registrar os achados (o que está bom, o que quebrou e como reproduzir) | Eduardo | _D2411_ | x Concluída ☐ Em andamento ☐ Com desvio | Achados registrados no prazo: operações do CRUD funcionando, sem quebra crítica; reproduzido o comportamento de aviso numérico ao tentar sair por texto. |
 | 5. Devolver o feedback ao autor | Eduardo / Samuel | _24/11_ | x Concluída ☐ Em andamento ☐ Com desvio | Feedback repassado a Samuel dentro do prazo, alinhando o funcionamento atual do projeto. |
 
 **5b. ANÁLISE DE INSUMOS E CRITÉRIOS DE QUALIDADE:**
