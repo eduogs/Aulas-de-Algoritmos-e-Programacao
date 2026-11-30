@@ -6,7 +6,6 @@ AVISO_VAZIO = "Você não digitou nada, tente novamente."
 
 
 def ler_texto(mensagem):
-    # Lê um texto e repete a leitura enquanto o campo estiver vazio.
     texto = input(mensagem)
     while texto == "":
         print(AVISO_VAZIO)
@@ -15,9 +14,7 @@ def ler_texto(mensagem):
 
 
 def ler_numero_positivo(mensagem, tipo):
-    # Lê um número e só sai do laço (break) quando o dado é válido.
-    # "tipo" é int (quantidade) ou float (preço): input() devolve sempre str,
-    # então a conversão é feita aqui, com tratamento de ValueError.
+
     numero = 0
     while True:
         texto = input(mensagem)
@@ -48,8 +45,6 @@ def exibir_menu():
 
 
 def buscar(nomes, busca):
-    # Busca linear com variável sentinela (bool).
-    # Devolve o índice do primeiro item com esse nome, ou -1 se não existir.
     encontrado = False
     i = 0
     while i < len(nomes) and not encontrado:
@@ -102,17 +97,12 @@ def remover(nomes, quantidades, precos):
     if i == -1:
         print("Item não encontrado.")
     else:
-        # As três listas são paralelas (ligadas só pelo índice), então as três
-        # precisam perder o mesmo item. remove(busca) apaga o primeiro valor
-        # igual, que é justamente o elemento do índice i.
-        quantidades.pop(i)
         precos.pop(i)
         nomes.remove(busca)
         print("Item removido!")
 
 
 def encerrar(nomes, quantidades, precos):
-    # Depois de sair: perguntar se a pessoa comprou tudo.
     resposta = ""
     while resposta != "1" and resposta != "2":
         print("")
