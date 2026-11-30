@@ -353,12 +353,12 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 
 > **INSTRUÇÕES:** Responda individualmente, sem consulta. Você tem 20 minutos. As questões avaliam seu domínio dos objetos de conhecimento do componente — não sua solução para o problema. Respostas genéricas sem ancoragem técnica não são aceitas.
 
-**QUESTÃO 1** — Objeto de conhecimento: _…_
+**QUESTÃO 1** — Objeto de conhecimento: Laço de repetição `while`
 > _(Questão elaborada pelo professor na Proposta — Apêndice A, item 6)_
-
+A questão elaborada pelo professor foi "Você falou que no teu código tem um laço while, o que esse laço faz?"
 **RESPOSTA:**
 
-> _…_
+> "Bem o laço é para repetir as informações, sem que haja um número específico de contagem, ou seja se a pessoa clicar na opção 1, vai resultar em uma outra opção, sem que precise de um número, seja ele maior ou igual a 1, dai se ela clicar na opção 2 ela vai dar em outra opção, e assim por diante, então esse laço basicamente não necessita de um quantidade de números para que ele seja ou não executado".
 
 **QUESTÃO 2** — Objeto de conhecimento: _…_
 > _(Questão elaborada pelo professor na Proposta — Apêndice A, item 6)_
